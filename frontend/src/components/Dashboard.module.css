@@ -1,0 +1,112 @@
+/**
+ * @file Dashboard.module.css
+ * @description Styles for the three summary cards (Balance, Income, Expenses).
+ * Cards use a white frosted-glass surface with coloured bottom bar accents.
+ */
+
+/* Responsive three-column grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Individual summary card */
+.card {
+  padding: 26px 24px 22px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s;
+  background: #ffffff; /* Solid white for cards on light page */
+}
+
+/* Subtle lift on hover */
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.14);
+}
+
+/* Row: label on left, icon on right */
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* Uppercase small label */
+.cardLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Coloured icon container */
+.iconWrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Per-type icon colouring */
+.icon_balance { background: rgba(99,102,241,0.10); color: #6366f1;  border: 1px solid rgba(99,102,241,0.2); }
+.icon_income  { background: rgba(5,150,105,0.10);  color: #059669;  border: 1px solid rgba(5,150,105,0.2); }
+.icon_expense { background: rgba(220,38,38,0.08);  color: #dc2626;  border: 1px solid rgba(220,38,38,0.2); }
+
+/* Large monetary value */
+.cardValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+/* Thin accent stripe pinned to bottom */
+.cardBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 0 0 var(--radius-lg, 20px) var(--radius-lg, 20px);
+}
+
+.bar_balance { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+.bar_income  { background: linear-gradient(90deg, #059669, #10b981); }
+.bar_expense { background: linear-gradient(90deg, #dc2626, #ef4444); }
+
+/* ─── Skeleton loader (shimmer) ────────────────────── */
+.skeleton {
+  min-height: 140px;
+  /* Light shimmer overtop a white card */
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 25%,
+    #e2e8f0 50%,
+    #f1f5f9 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

@@ -1,0 +1,155 @@
+/**
+ * @file ExpenseForm.module.css
+ * @description Styles for the Add / Edit transaction modal.
+ * The overlay blurs the page beneath, and the modal is a white glass card
+ * centred on the screen.
+ */
+
+/* Full-screen overlay — blurs the page content behind the modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.30); /* Darker scrim for contrast on light bg */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Modal panel — white card with strong shadow */
+.modal {
+  width: 100%;
+  max-width: 540px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(99,102,241,0.06);
+}
+
+/* Header row: title + close button */
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.modalTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.modalSub {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+/* ─── Income / Expense Toggle ──────────────────── */
+.typeToggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: #f1f5f9; /* Light grey pill container */
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(99,102,241,0.08);
+}
+
+.typeBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Active Expense pill — red tint */
+.typeBtnActiveExpense {
+  background: rgba(220,38,38,0.10) !important;
+  color: #dc2626 !important;
+  box-shadow: inset 0 0 0 1px rgba(220,38,38,0.25);
+}
+
+/* Active Income pill — green tint */
+.typeBtnActiveIncome {
+  background: rgba(5,150,105,0.10) !important;
+  color: #059669 !important;
+  box-shadow: inset 0 0 0 1px rgba(5,150,105,0.25);
+}
+
+.typeBtn:not(.typeBtnActiveExpense):not(.typeBtnActiveIncome):hover {
+  background: rgba(99,102,241,0.06);
+  color: #475569;
+}
+
+/* ─── Form Layout ──────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Side-by-side field row */
+.row {
+  display: flex;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .row { flex-direction: column; }
+}
+
+/* ─── Validation Error Banner ──────────────────── */
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(220,38,38,0.08);
+  border: 1px solid rgba(220,38,38,0.20);
+  border-radius: 8px;
+  color: #dc2626;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ─── Footer Action Buttons ────────────────────── */
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+/* Inline spinner inside the submit button */
+.btnSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,67 @@
+/**
+ * @file Header.module.css
+ * @description Styles for the sticky top navigation bar.
+ * Uses a frosted-glass effect over the light page background.
+ */
+
+/* Sticky header bar — blurs page content scrolling beneath it */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.10);
+  background: rgba(240, 244, 255, 0.85); /* Matches --bg-base at 85% opacity */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Centred inner layout — matches the main content max-width */
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo + wordmark group */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Gradient icon square */
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.30);
+  flex-shrink: 0;
+}
+
+.logo svg { width: 20px; height: 20px; }
+
+/* App name — dark text for light background */
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* "Personal Finance Tracker" sub-label */
+.subtitle {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-top: 1px;
+}

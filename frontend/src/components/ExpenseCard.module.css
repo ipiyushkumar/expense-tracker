@@ -1,0 +1,113 @@
+/**
+ * @file ExpenseCard.module.css
+ * @description Styles for an individual transaction row card.
+ * Displays a category icon, title, badge, date, note, amount, and action buttons.
+ * Action buttons reveal on hover for a clean default look.
+ */
+
+/* Row card — light surface with subtle border */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.08);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+/* Subtle right-shift + shadow lift on hover */
+.card:hover {
+  background: #fafbff;
+  border-color: rgba(99, 102, 241, 0.2);
+  transform: translateX(2px);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.08);
+}
+
+/* Rounded emoji icon container */
+.iconCell {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Per-type tinting */
+.iconIncome  { background: rgba(5,150,105,0.10);  border: 1px solid rgba(5,150,105,0.2); }
+.iconExpense { background: rgba(220,38,38,0.08);   border: 1px solid rgba(220,38,38,0.2); }
+
+.emoji { font-size: 1.25rem; line-height: 1; }
+
+/* Text content — takes up remaining space */
+.info { flex: 1; min-width: 0; }
+
+.title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0f172a; /* Dark text for light background */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+/* Badge + date row */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Optional note preview below meta */
+.note {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Amount + action buttons column — right-aligned */
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.amount {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Reveal action buttons only on card hover */
+.actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.card:hover .actions { opacity: 1; }
+
+/* Always show actions on touch devices */
+@media (max-width: 600px) {
+  .actions { opacity: 1; }
+  .card { gap: 12px; }
+  .iconCell { width: 38px; height: 38px; border-radius: 10px; }
+}

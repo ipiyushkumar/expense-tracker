@@ -1,0 +1,150 @@
+/**
+ * @file ExpenseList.module.css
+ * @description Styles for the transactions list panel.
+ * Includes the toolbar (title + search + sort), filter pill tabs,
+ * and the scrollable transaction list container.
+ */
+
+/* Outer glass card — inherits border/shadow from .glass-card in index.css */
+.container { overflow: hidden; }
+
+/* ─── Toolbar ──────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 22px 0;
+  flex-wrap: wrap;
+}
+
+/* Left: title + count badge */
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #0f172a; /* Dark text for light theme */
+}
+
+/* Indigo count pill */
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 7px;
+  background: rgba(99,102,241,0.10);
+  color: #6366f1;
+  border: 1px solid rgba(99,102,241,0.20);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Right: search + sort controls */
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Search field wrapper — positions the SVG icon */
+.searchWrap { position: relative; }
+
+.searchIcon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  pointer-events: none; /* Don't block clicks on the input */
+}
+
+/* Override form-input sizing for compact toolbar */
+.searchInput {
+  padding-left: 34px !important;
+  width: 220px;
+  height: 38px;
+  font-size: 0.875rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Compact sort dropdown with embedded chevron SVG */
+.sortSelect {
+  height: 38px;
+  font-size: 0.875rem !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  width: 160px;
+  /* Custom chevron arrow (light theme — dark arrow) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+/* ─── Filter Pill Tabs ─────────────────────────── */
+.pills {
+  display: flex;
+  gap: 6px;
+  padding: 14px 22px 0;
+}
+
+.pill {
+  padding: 5px 16px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(99,102,241,0.12);
+  background: transparent;
+  color: #64748b;
+  transition: all 0.15s;
+}
+
+.pill:hover {
+  background: rgba(99,102,241,0.06);
+  color: #475569;
+  border-color: rgba(99,102,241,0.22);
+}
+
+/* Selected filter pill — indigo tint */
+.pillActive {
+  background: rgba(99,102,241,0.10) !important;
+  color: #6366f1 !important;
+  border-color: rgba(99,102,241,0.30) !important;
+}
+
+/* ─── Divider + List ───────────────────────────── */
+.divider {
+  height: 1px;
+  background: rgba(99,102,241,0.08);
+  margin: 14px 0 0;
+}
+
+/* Scrollable transaction list — max height prevents layout overflow */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+/* ─── Responsive ───────────────────────────────── */
+@media (max-width: 680px) {
+  .toolbar        { flex-direction: column; align-items: flex-start; }
+  .toolbarRight   { width: 100%; }
+  .searchInput    { width: 100%; }
+  .sortSelect     { width: 100%; }
+}
